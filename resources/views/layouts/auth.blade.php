@@ -22,12 +22,14 @@
         }
         
         .auth-overlay {
-            position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
+            position: fixed;
+            inset: 0;
             background: rgba(15, 16, 21, 0.85);
             backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
             z-index: 0;
         }
+
         
         .auth-container {
             width: 100%;

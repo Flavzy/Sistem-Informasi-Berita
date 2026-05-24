@@ -49,4 +49,26 @@ class ArticleController extends Controller
 
         return back()->with('success', 'Komentar berhasil dikirim dan menunggu moderasi.');
     }
+
+    public function search(Request $request)
+    {
+        $query = $request->input('q');
+        
+        $articles = Article::with(['author', 'category'])
+            ->published()
+            ->where(function($q) use ($query) {
+                $q->where('title', 'like', "%{$query}%")
+                  ->orWhere('content', 'like', "%{$query}%")
+                  ->orWhere('excerpt', 'like', "%{$query}%");
+            })
+            ->latest('published_at')
+            ->paginate(9);
+
+        // Append search query to pagination links
+        $articles->appends(['q' => $query]);
+            
+        $ads = Advertisement::active()->get()->groupBy('position');
+
+        return view('frontend.search', compact('articles', 'query', 'ads'));
+    }
 }

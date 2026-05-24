@@ -3,6 +3,8 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Frontend\HomeController;
 use App\Http\Controllers\Frontend\ArticleController;
+use App\Http\Controllers\Frontend\CategoryController;
+use App\Http\Controllers\Frontend\AuthorController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
@@ -11,6 +13,10 @@ use App\Http\Controllers\Auth\ResetPasswordController;
 
 // Frontend Routes
 Route::get('/', [HomeController::class, 'index'])->name('home');
+
+Route::get('/kategori/{slug}', [CategoryController::class, 'show'])->name('category.show');
+Route::get('/penulis/{slug}', [AuthorController::class, 'show'])->name('author.show');
+Route::get('/search', [ArticleController::class, 'search'])->name('article.search');
 
 Route::get('/article/{slug}', [ArticleController::class, 'show'])->name('article.show');
 Route::post('/article/{article}/comment', [ArticleController::class, 'comment'])->name('article.comment');

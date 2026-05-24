@@ -11,16 +11,18 @@ class HomeController extends Controller
 {
     public function index()
     {
-        $featuredArticle = Article::with(['author', 'category'])
+        $featuredArticles = Article::with(['author', 'category'])
             ->published()
-            ->where('is_featured', true)
             ->latest('published_at')
-            ->first();
+            ->take(5)
+            ->get();
+
+        $featuredIds = $featuredArticles->pluck('id')->toArray();
 
         $latestArticles = Article::with(['author', 'category'])
             ->published()
-            ->when($featuredArticle, function ($query) use ($featuredArticle) {
-                return $query->where('id', '!=', $featuredArticle->id);
+            ->when(!empty($featuredIds), function ($query) use ($featuredIds) {
+                return $query->whereNotIn('id', $featuredIds);
             })
             ->latest('published_at')
             ->take(6)
@@ -30,6 +32,6 @@ class HomeController extends Controller
         
         $ads = Advertisement::active()->get()->groupBy('position');
 
-        return view('frontend.home', compact('featuredArticle', 'latestArticles', 'categories', 'ads'));
+        return view('frontend.home', compact('featuredArticles', 'latestArticles', 'categories', 'ads'));
     }
 }

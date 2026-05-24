@@ -12,17 +12,17 @@
         <article style="flex: 3; background: var(--bg-card); padding: 40px; border-radius: 16px; border: var(--border-glass);">
             
             <div style="margin-bottom: 30px;">
-                <span class="badge badge-primary" style="margin-bottom: 15px;">{{ $article->category->name }}</span>
+                <a href="{{ $article->category ? route('category.show', $article->category->slug) : '#' }}"><span class="badge badge-primary" style="margin-bottom: 15px; display: inline-block;">{{ $article->category->name ?? 'Tanpa Kategori' }}</span></a>
                 <h1 style="font-size: 2.8rem; margin-bottom: 20px; line-height: 1.3;">{{ $article->title }}</h1>
                 
                 <div style="display: flex; align-items: center; justify-content: space-between; border-top: var(--border-glass); border-bottom: var(--border-glass); padding: 15px 0;">
-                    <div class="author-info" style="margin: 0;">
-                        <div class="author-avatar" style="width: 45px; height: 45px; background-image: url('{{ $article->author->avatar ?? 'https://ui-avatars.com/api/?name='.urlencode($article->author->name).'&background=random' }}'); background-size: cover;"></div>
+                    <a href="{{ route('author.show', $article->author->slug) }}" class="author-info" style="margin: 0; color: inherit; text-decoration: none; display: flex; align-items: center; gap: 15px;">
+                        <div class="author-avatar" style="width: 45px; height: 45px; background-image: url('{{ $article->author->avatar ?? 'https://ui-avatars.com/api/?name='.urlencode($article->author->name).'&background=random' }}'); background-size: cover; border-radius: 50%;"></div>
                         <div>
-                            <span style="font-weight: 600; font-size: 1rem; display: block;">{{ $article->author->name }}</span>
+                            <span style="font-weight: 600; font-size: 1rem; display: block; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color=''">{{ $article->author->name }}</span>
                             <span style="color: var(--text-muted); font-size: 0.85rem;">{{ $article->author->position ?? 'Reporter' }}</span>
                         </div>
-                    </div>
+                    </a>
                     <div style="display: flex; gap: 20px; color: var(--text-muted); font-size: 0.9rem;">
                         <span style="display: flex; align-items: center; gap: 8px;">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>

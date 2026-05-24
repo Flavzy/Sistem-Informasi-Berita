@@ -9,6 +9,9 @@
     <!-- CSS -->
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
     
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    
     <!-- AlpineJS for interactions -->
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </head>
@@ -22,11 +25,17 @@
             <ul class="nav-links" :class="{'open': mobileMenuOpen}">
                 <li><a href="{{ route('home') }}" class="active">Home</a></li>
                 @foreach(\App\Models\Category::where('is_active', true)->take(5)->get() as $cat)
-                    <li><a href="#">{{ $cat->name }}</a></li>
+                    <li><a href="{{ route('category.show', $cat->slug) }}">{{ $cat->name }}</a></li>
                 @endforeach
             </ul>
 
-            <div style="display: flex; gap: 15px;">
+            <div style="display: flex; gap: 15px; align-items: center;">
+                <form action="{{ route('article.search') }}" method="GET" style="display: flex;">
+                    <input type="text" name="q" placeholder="Cari berita..." class="form-control" style="padding: 8px 15px; border-radius: 20px 0 0 20px; border-right: none; font-size: 0.9rem;" value="{{ request('q') }}">
+                    <button type="submit" class="btn btn-primary" style="border-radius: 0 20px 20px 0; padding: 8px 15px;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    </button>
+                </form>
                 @auth
                     <a href="{{ route('admin.dashboard') }}" class="btn btn-primary">Dashboard</a>
                 @else
@@ -60,7 +69,7 @@
                 <h4 style="margin-bottom: 20px;">Kategori</h4>
                 <ul style="list-style: none; color: var(--text-muted); display: flex; flex-direction: column; gap: 10px;">
                     @foreach(\App\Models\Category::where('is_active', true)->take(4)->get() as $cat)
-                        <li><a href="#">{{ $cat->name }}</a></li>
+                        <li><a href="{{ route('category.show', $cat->slug) }}">{{ $cat->name }}</a></li>
                     @endforeach
                 </ul>
             </div>
@@ -75,5 +84,8 @@
         </div>
     </footer>
 
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    @stack('scripts')
 </body>
 </html>
